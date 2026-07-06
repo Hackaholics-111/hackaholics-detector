@@ -70,7 +70,7 @@ function Landing() {
       <footer className="border-t border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted-foreground flex items-center justify-between">
           <span>© {new Date().getFullYear()} Hackaholics Detection</span>
-          <span>Built with Lovable</span>
+          <span></span>
         </div>
       </footer>
     </div>
