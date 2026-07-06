@@ -13,7 +13,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 font-semibold">
             <Shield className="h-5 w-5 text-primary" />
-            <span>Vaani Shield</span>
+            <span>Hackaholics Detection</span>
           </Link>
           <nav className="flex items-center gap-2">
             <Link to="/auth"><Button variant="ghost" size="sm">Sign in</Button></Link>
@@ -32,7 +32,7 @@ function Landing() {
             Catch phishing and vishing scams <span className="text-primary">before they catch you.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl">
-            Paste an SMS or drop a voice note. Vaani Shield transcribes, classifies and explains
+            Paste an SMS or drop a voice note. Our system transcribes, classifies and explains
             what tipped it off — in Hinglish, Hindi and English.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -69,7 +69,7 @@ function Landing() {
 
       <footer className="border-t border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted-foreground flex items-center justify-between">
-          <span>© {new Date().getFullYear()} Vaani Shield</span>
+          <span>© {new Date().getFullYear()} Hackaholics Detection</span>
           <span>Built with Lovable</span>
         </div>
       </footer>

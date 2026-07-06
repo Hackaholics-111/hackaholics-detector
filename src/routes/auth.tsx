@@ -62,7 +62,7 @@ function AuthPage() {
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center gap-2 font-semibold justify-center mb-8">
           <Shield className="h-5 w-5 text-primary" />
-          <span>Vaani Shield</span>
+          <span>Hackaholics Detection</span>
         </Link>
         <div className="card-surface p-6">
           <Tabs defaultValue="signin">

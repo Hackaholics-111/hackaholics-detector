@@ -79,13 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vaani Shield — Hinglish Phishing & Vishing Detection" },
+      { title: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
       {
         name: "description",
         content:
           "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard.",
       },
-      { property: "og:title", content: "Vaani Shield — Hinglish Phishing & Vishing Detection" },
+      { property: "og:title", content: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
       {
         property: "og:description",
         content:

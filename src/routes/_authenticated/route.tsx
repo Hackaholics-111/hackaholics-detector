@@ -46,7 +46,7 @@ function AuthenticatedLayout() {
         <div className="p-5">
           <Link to="/" className="flex items-center gap-2 font-semibold">
             <Shield className="h-5 w-5 text-primary" />
-            <span>Vaani Shield</span>
+            <span>Hackaholics Detection</span>
           </Link>
         </div>
         <nav className="flex-1 px-3 space-y-1">
@@ -82,7 +82,7 @@ function AuthenticatedLayout() {
       <main className="flex-1 min-w-0">
         <header className="md:hidden border-b border-border/60 px-4 py-3 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 font-semibold">
-            <Shield className="h-5 w-5 text-primary" /> Vaani Shield
+            <Shield className="h-5 w-5 text-primary" /> Hackaholics Detection
           </Link>
           <Button variant="ghost" size="sm" onClick={signOut}><LogOut className="h-4 w-4" /></Button>
         </header>
