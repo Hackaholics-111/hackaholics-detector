@@ -3,17 +3,31 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getStats } from "@/lib/detection.functions";
 import { BarChart3 } from "lucide-react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, CartesianGrid } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, CartesianGrid, Legend } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
 });
 
+// Cyber-dark palette (matches src/styles.css tokens)
 const COLORS = {
-  safe: "oklch(0.72 0.19 155)",
-  suspicious: "oklch(0.78 0.16 75)",
-  phishing: "oklch(0.65 0.22 25)",
+  safe: "oklch(0.78 0.20 155)",       // neon green
+  suspicious: "oklch(0.82 0.18 85)",  // amber
+  phishing: "oklch(0.65 0.26 20)",    // red
+  primary: "oklch(0.82 0.18 195)",    // neon cyan
+  accent: "oklch(0.68 0.26 330)",     // magenta
 };
+
+const AXIS = "oklch(0.68 0.03 210)";
+const GRID = "oklch(0.82 0.18 195 / 0.12)";
+const TOOLTIP_STYLE = {
+  background: "oklch(0.13 0.015 240)",
+  border: "1px solid oklch(0.82 0.18 195 / 0.3)",
+  borderRadius: "8px",
+  boxShadow: "0 0 20px oklch(0.82 0.18 195 / 0.15)",
+  color: "oklch(0.97 0.01 200)",
+};
+
 
 function DashboardPage() {
   const fn = useServerFn(getStats);
