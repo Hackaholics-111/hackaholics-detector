@@ -67,49 +67,56 @@ function DashboardPage() {
         <Card title="Verdict breakdown">
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>
-              <Pie data={pie} dataKey="value" nameKey="name" innerRadius={50} outerRadius={90} paddingAngle={2}>
+              <Pie data={pie} dataKey="value" nameKey="name" innerRadius={50} outerRadius={90} paddingAngle={2} stroke="oklch(0.09 0.01 240)">
                 {pie.map((e) => <Cell key={e.name} fill={COLORS[e.name as keyof typeof COLORS]} />)}
               </Pie>
-              <Tooltip contentStyle={{ background: "oklch(0.20 0.02 250)", border: "1px solid oklch(0.30 0.02 250)" }} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Legend wrapperStyle={{ color: AXIS, fontSize: 12, textTransform: "capitalize" }} iconType="circle" />
             </PieChart>
           </ResponsiveContainer>
         </Card>
         <Card title="Channel">
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={bar}>
-              <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.30 0.02 250 / 0.4)" />
-              <XAxis dataKey="name" stroke="oklch(0.70 0.03 250)" />
-              <YAxis stroke="oklch(0.70 0.03 250)" allowDecimals={false} />
-              <Tooltip contentStyle={{ background: "oklch(0.20 0.02 250)", border: "1px solid oklch(0.30 0.02 250)" }} />
-              <Bar dataKey="value" fill="oklch(0.78 0.19 155)" radius={[6,6,0,0]} />
+              <defs>
+                <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={COLORS.primary} stopOpacity={0.95} />
+                  <stop offset="100%" stopColor={COLORS.accent} stopOpacity={0.7} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
+              <XAxis dataKey="name" stroke={AXIS} tick={{ fill: AXIS, fontSize: 12 }} />
+              <YAxis stroke={AXIS} tick={{ fill: AXIS, fontSize: 12 }} allowDecimals={false} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "oklch(0.82 0.18 195 / 0.08)" }} />
+              <Bar dataKey="value" fill="url(#barCyan)" radius={[6,6,0,0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>
         <Card title="Scans over time" className="lg:col-span-2">
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={line}>
-              <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.30 0.02 250 / 0.4)" />
-              <XAxis dataKey="date" stroke="oklch(0.70 0.03 250)" />
-              <YAxis stroke="oklch(0.70 0.03 250)" allowDecimals={false} />
-              <Tooltip contentStyle={{ background: "oklch(0.20 0.02 250)", border: "1px solid oklch(0.30 0.02 250)" }} />
-              <Line type="monotone" dataKey="value" stroke="oklch(0.78 0.19 155)" strokeWidth={2} dot={{ r: 3 }} />
+              <defs>
+                <linearGradient id="lineCyan" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor={COLORS.primary} />
+                  <stop offset="100%" stopColor={COLORS.accent} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
+              <XAxis dataKey="date" stroke={AXIS} tick={{ fill: AXIS, fontSize: 12 }} />
+              <YAxis stroke={AXIS} tick={{ fill: AXIS, fontSize: 12 }} allowDecimals={false} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Line
+                type="monotone"
+                dataKey="value"
+                stroke="url(#lineCyan)"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: COLORS.primary, stroke: COLORS.primary }}
+                activeDot={{ r: 5, fill: COLORS.primary, stroke: "oklch(0.09 0.01 240)", strokeWidth: 2 }}
+              />
             </LineChart>
           </ResponsiveContainer>
         </Card>
-      </div>
-    </div>
-  );
-}
 
-function Stat({ label, value, tone }: { label: string; value: number; tone?: "safe" | "suspicious" | "phishing" }) {
-  const color = tone === "phishing" ? "text-phishing" : tone === "suspicious" ? "text-suspicious" : tone === "safe" ? "text-safe" : "text-foreground";
-  return (
-    <div className="card-surface p-5">
-      <div className="text-xs uppercase text-muted-foreground">{label}</div>
-      <div className={`mt-2 text-3xl font-bold font-mono ${color}`}>{value}</div>
-    </div>
-  );
-}
 
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
