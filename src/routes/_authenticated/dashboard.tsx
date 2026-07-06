@@ -116,7 +116,20 @@ function DashboardPage() {
             </LineChart>
           </ResponsiveContainer>
         </Card>
+      </div>
+    </div>
+  );
+}
 
+function Stat({ label, value, tone }: { label: string; value: number; tone?: "safe" | "suspicious" | "phishing" }) {
+  const color = tone === "phishing" ? "text-phishing" : tone === "suspicious" ? "text-suspicious" : tone === "safe" ? "text-safe" : "text-foreground";
+  return (
+    <div className="card-surface p-5">
+      <div className="text-xs uppercase text-muted-foreground">{label}</div>
+      <div className={`mt-2 text-3xl font-bold font-mono ${color}`}>{value}</div>
+    </div>
+  );
+}
 
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
@@ -126,3 +139,4 @@ function Card({ title, children, className = "" }: { title: string; children: Re
     </div>
   );
 }
+
