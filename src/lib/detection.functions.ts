@@ -151,7 +151,10 @@ export const classifyText = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[classifyText insert]", error);
+      throw new Error("An internal error occurred");
+    }
     return {
       scanId: row.id,
       verdict: result.verdict,
@@ -210,7 +213,10 @@ export const transcribeAndClassify = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[transcribeAndClassify insert]", error);
+      throw new Error("An internal error occurred");
+    }
 
     return {
       scanId: row.id,
@@ -230,7 +236,10 @@ export const listMyScans = createServerFn({ method: "GET" })
       .select("id, channel, input_text, transcript, verdict, confidence, model, created_at")
       .order("created_at", { ascending: false })
       .limit(100);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[listMyScans]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
 
@@ -242,7 +251,10 @@ export const getStats = createServerFn({ method: "GET" })
       .select("verdict, channel, created_at")
       .order("created_at", { ascending: false })
       .limit(500);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[getStats]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
 
@@ -259,6 +271,9 @@ export const listAllScans = createServerFn({ method: "GET" })
       .select("id, user_id, channel, verdict, confidence, model, created_at")
       .order("created_at", { ascending: false })
       .limit(200);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[listAllScans]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
