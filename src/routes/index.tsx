@@ -75,7 +75,7 @@ function Landing() {
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-semibold">{title}</h3>
+              <h2 className="mt-4 font-semibold">{title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
             </div>
           ))}
