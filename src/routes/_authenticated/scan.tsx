@@ -11,6 +11,23 @@ import { VerdictBadge, HighlightedText } from "@/components/verdict-badge";
 
 export const Route = createFileRoute("/_authenticated/scan")({
   component: ScanPage,
+  head: () => ({
+    meta: [
+      { title: "Scan a message — Hackaholics" },
+      {
+        name: "description",
+        content: "Paste an SMS or record a voice note to get an instant phishing verdict with confidence.",
+      },
+      { property: "og:title", content: "Scan a message — Hackaholics" },
+      {
+        property: "og:description",
+        content: "Instant phishing and vishing detection with explainable ML verdicts.",
+      },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/scan" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/scan" }],
+  }),
 });
 
 function ScanPage() {
