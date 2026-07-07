@@ -74,31 +74,20 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const SITE_URL = "https://phishguard-ai-protector.lovable.app";
+const SITE_NAME = "Hackaholics Detection";
+const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
-      {
-        name: "description",
-        content:
-          "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard.",
-      },
-      { property: "og:title", content: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
-      {
-        property: "og:description",
-        content:
-          "Scan suspicious SMS and voice notes in Hinglish/English. Get verdicts, confidence scores, and highlighted risky phrases.",
-      },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
-      { name: "description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
-      { property: "og:description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
-      { name: "twitter:description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp" },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -106,6 +95,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: SITE_URL,
+          description:
+            "Hinglish, Hindi and English phishing (SMS) and vishing (voice) detection with explainable ML verdicts.",
+          logo: `${SITE_URL}/favicon.ico`,
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: SITE_URL,
+        }),
       },
     ],
   }),

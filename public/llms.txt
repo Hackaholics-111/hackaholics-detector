@@ -1,0 +1,11 @@
+# Hackaholics Detection
+
+> Hinglish, Hindi and English phishing (SMS) and vishing (voice) detection with explainable ML verdicts.
+
+Hackaholics Detection scans SMS and voice notes for phishing and vishing attempts. Users paste a message or upload/record a call; the system transcribes with Whisper, classifies with an ML model, and returns a verdict with confidence and highlighted risky phrases.
+
+## Pages
+- [Home](/): Product overview, how it works, privacy model.
+
+## Optional
+- [Sitemap](/sitemap.xml): Machine-readable list of public routes.

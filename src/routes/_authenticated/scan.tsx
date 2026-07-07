@@ -11,6 +11,23 @@ import { VerdictBadge, HighlightedText } from "@/components/verdict-badge";
 
 export const Route = createFileRoute("/_authenticated/scan")({
   component: ScanPage,
+  head: () => ({
+    meta: [
+      { title: "Scan a message — Hackaholics" },
+      {
+        name: "description",
+        content: "Paste an SMS or record a voice note to get an instant phishing verdict with confidence.",
+      },
+      { property: "og:title", content: "Scan a message — Hackaholics" },
+      {
+        property: "og:description",
+        content: "Instant phishing and vishing detection with explainable ML verdicts.",
+      },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/scan" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/scan" }],
+  }),
 });
 
 function ScanPage() {
@@ -86,10 +103,15 @@ function SmsScanner() {
   return (
     <div className="space-y-6">
       <div className="card-surface p-6 space-y-4">
+        <label htmlFor="sms-input" className="block text-sm font-medium">
+          Message to scan
+        </label>
         <Textarea
+          id="sms-input"
           rows={6}
           value={text}
           onChange={(e) => setText(e.target.value)}
+          aria-label="SMS or message text to scan"
           placeholder="Paste an SMS or WhatsApp message here...
 Example: Aapka bank account block ho gaya hai. Turant KYC update kariye: http://bit.ly/xxx"
         />

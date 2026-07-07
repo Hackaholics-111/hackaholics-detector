@@ -11,6 +11,23 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
+  head: () => ({
+    meta: [
+      { title: "Sign in — Hackaholics Detection" },
+      {
+        name: "description",
+        content: "Sign in or create an account to scan SMS and voice notes for phishing.",
+      },
+      { property: "og:title", content: "Sign in — Hackaholics Detection" },
+      {
+        property: "og:description",
+        content: "Access your Hackaholics Detection account to scan messages and view history.",
+      },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/auth" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/auth" }],
+  }),
 });
 
 function AuthPage() {
@@ -64,6 +81,7 @@ function AuthPage() {
           <Shield className="h-5 w-5 text-primary" />
           <span>Hackaholics Detection</span>
         </Link>
+        <h1 className="text-2xl font-bold tracking-tight text-center mb-6">Sign in to Hackaholics</h1>
         <div className="card-surface p-6">
           <Tabs defaultValue="signin">
             <TabsList className="grid grid-cols-2 w-full">
@@ -72,15 +90,15 @@ function AuthPage() {
             </TabsList>
 
             <TabsContent value="signin" className="mt-6 space-y-4">
-              <Field label="Email"><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-              <Field label="Password"><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+              <Field label="Email" htmlFor="signin-email"><Input id="signin-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+              <Field label="Password" htmlFor="signin-password"><Input id="signin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
               <Button className="w-full" onClick={signIn} disabled={loading}>Sign in</Button>
             </TabsContent>
 
             <TabsContent value="signup" className="mt-6 space-y-4">
-              <Field label="Name"><Input value={name} onChange={(e) => setName(e.target.value)} /></Field>
-              <Field label="Email"><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-              <Field label="Password"><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+              <Field label="Name" htmlFor="signup-name"><Input id="signup-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></Field>
+              <Field label="Email" htmlFor="signup-email"><Input id="signup-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+              <Field label="Password" htmlFor="signup-password"><Input id="signup-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
               <Button className="w-full" onClick={signUp} disabled={loading}>Create account</Button>
             </TabsContent>
           </Tabs>
@@ -96,10 +114,10 @@ function AuthPage() {
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <Label htmlFor={htmlFor}>{label}</Label>
       {children}
     </div>
   );

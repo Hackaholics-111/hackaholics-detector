@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /history
+Disallow: /scan
+Disallow: /auth
+
+Sitemap: https://phishguard-ai-protector.lovable.app/sitemap.xml

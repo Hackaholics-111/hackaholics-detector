@@ -7,6 +7,20 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
+  head: () => ({
+    meta: [
+      { title: "Dashboard — Hackaholics" },
+      {
+        name: "description",
+        content: "Trends and stats across your phishing and vishing scans.",
+      },
+      { property: "og:title", content: "Dashboard — Hackaholics" },
+      { property: "og:description", content: "Your scan history at a glance." },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/dashboard" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/dashboard" }],
+  }),
 });
 
 // Cyber-dark palette (matches src/styles.css tokens)
