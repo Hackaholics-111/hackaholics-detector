@@ -93,6 +93,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Hackaholics Detection — Hinglish Phishing & Vishing Detection" },
+      { name: "description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
+      { property: "og:description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
+      { name: "twitter:description", content: "Detect phishing SMS and vishing voice calls in Hinglish and English with an ML-backed scanner, explainable results, and a history dashboard." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
