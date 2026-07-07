@@ -271,6 +271,9 @@ export const listAllScans = createServerFn({ method: "GET" })
       .select("id, user_id, channel, verdict, confidence, model, created_at")
       .order("created_at", { ascending: false })
       .limit(200);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[listAllScans]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
