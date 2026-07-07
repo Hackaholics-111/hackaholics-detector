@@ -11,6 +11,23 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
+  head: () => ({
+    meta: [
+      { title: "Sign in — Hackaholics Detection" },
+      {
+        name: "description",
+        content: "Sign in or create an account to scan SMS and voice notes for phishing.",
+      },
+      { property: "og:title", content: "Sign in — Hackaholics Detection" },
+      {
+        property: "og:description",
+        content: "Access your Hackaholics Detection account to scan messages and view history.",
+      },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/auth" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/auth" }],
+  }),
 });
 
 function AuthPage() {
