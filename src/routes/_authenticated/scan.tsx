@@ -103,10 +103,15 @@ function SmsScanner() {
   return (
     <div className="space-y-6">
       <div className="card-surface p-6 space-y-4">
+        <label htmlFor="sms-input" className="block text-sm font-medium">
+          Message to scan
+        </label>
         <Textarea
+          id="sms-input"
           rows={6}
           value={text}
           onChange={(e) => setText(e.target.value)}
+          aria-label="SMS or message text to scan"
           placeholder="Paste an SMS or WhatsApp message here...
 Example: Aapka bank account block ho gaya hai. Turant KYC update kariye: http://bit.ly/xxx"
         />
