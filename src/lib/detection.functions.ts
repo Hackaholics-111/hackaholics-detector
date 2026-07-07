@@ -213,7 +213,10 @@ export const transcribeAndClassify = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[transcribeAndClassify insert]", error);
+      throw new Error("An internal error occurred");
+    }
 
     return {
       scanId: row.id,
