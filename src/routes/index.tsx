@@ -4,6 +4,30 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   component: Landing,
+  head: () => ({
+    meta: [
+      { title: "Hackaholics Detection — Hinglish Phishing Scanner" },
+      {
+        name: "description",
+        content:
+          "Detect phishing SMS and vishing calls in Hinglish, Hindi and English. Explainable ML verdicts with highlighted risk phrases.",
+      },
+      { property: "og:title", content: "Hackaholics Detection — Hinglish Phishing Scanner" },
+      {
+        property: "og:description",
+        content:
+          "Scan suspicious SMS and voice notes. Verdicts, confidence scores, and the phrases that tipped it off.",
+      },
+      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/" },
+      { name: "twitter:title", content: "Hackaholics Detection — Hinglish Phishing Scanner" },
+      {
+        name: "twitter:description",
+        content:
+          "Scan suspicious SMS and voice notes in Hinglish/English. Explainable ML verdicts.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/" }],
+  }),
 });
 
 function Landing() {
