@@ -151,7 +151,10 @@ export const classifyText = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[classifyText insert]", error);
+      throw new Error("An internal error occurred");
+    }
     return {
       scanId: row.id,
       verdict: result.verdict,
