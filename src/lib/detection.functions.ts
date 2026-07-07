@@ -251,7 +251,10 @@ export const getStats = createServerFn({ method: "GET" })
       .select("verdict, channel, created_at")
       .order("created_at", { ascending: false })
       .limit(500);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[getStats]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
 
