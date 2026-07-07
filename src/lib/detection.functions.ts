@@ -236,7 +236,10 @@ export const listMyScans = createServerFn({ method: "GET" })
       .select("id, channel, input_text, transcript, verdict, confidence, model, created_at")
       .order("created_at", { ascending: false })
       .limit(100);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("[listMyScans]", error);
+      throw new Error("An internal error occurred");
+    }
     return data;
   });
 
