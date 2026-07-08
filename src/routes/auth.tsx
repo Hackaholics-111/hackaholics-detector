@@ -23,10 +23,10 @@ export const Route = createFileRoute("/auth")({
         property: "og:description",
         content: "Access your Hackaholics Detection account to scan messages and view history.",
       },
-      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/auth" },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/auth" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/auth" }],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/auth" }],
   }),
 });
 

@@ -16,10 +16,10 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       },
       { property: "og:title", content: "Dashboard — Hackaholics" },
       { property: "og:description", content: "Your scan history at a glance." },
-      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/dashboard" },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/dashboard" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/dashboard" }],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/dashboard" }],
   }),
 });
 

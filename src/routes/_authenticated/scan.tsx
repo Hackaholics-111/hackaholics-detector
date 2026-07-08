@@ -23,10 +23,10 @@ export const Route = createFileRoute("/_authenticated/scan")({
         property: "og:description",
         content: "Instant phishing and vishing detection with explainable ML verdicts.",
       },
-      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/scan" },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/scan" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/scan" }],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/scan" }],
   }),
 });
 
