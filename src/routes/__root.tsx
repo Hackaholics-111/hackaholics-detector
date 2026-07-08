@@ -74,7 +74,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const SITE_URL = "https://phishguard-ai-protector.lovable.app";
+const SITE_URL = "https://hackaholics-detector.lovable.app";
 const SITE_NAME = "Hackaholics Detection";
 const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/okSx8JIQ7zUl97PLx8Uaj6FrfRM2/social-images/social-1783447707719-cybersecurity-concept-illustration.webp";
 

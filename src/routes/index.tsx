@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
         content:
           "Scan suspicious SMS and voice notes. Verdicts, confidence scores, and the phrases that tipped it off.",
       },
-      { property: "og:url", content: "https://phishguard-ai-protector.lovable.app/" },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/" },
       { name: "twitter:title", content: "Hackaholics Detection — Hinglish Phishing Scanner" },
       {
         name: "twitter:description",
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
           "Scan suspicious SMS and voice notes in Hinglish/English. Explainable ML verdicts.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://phishguard-ai-protector.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/" }],
   }),
 });
 
