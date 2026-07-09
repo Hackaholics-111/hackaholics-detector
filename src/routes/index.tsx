@@ -46,7 +46,7 @@ function Landing() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 pt-20 pb-24">
+      <main className="mx-auto max-w-6xl px-6 pt-20 pb-24">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
             <Sparkles className="h-3 w-3 text-primary" />
@@ -89,7 +89,7 @@ function Landing() {
           </div>
           <Link to="/auth"><Button size="lg">Create free account</Button></Link>
         </div>
-      </section>
+      </main>
 
       <footer className="border-t border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted-foreground flex items-center justify-between">
