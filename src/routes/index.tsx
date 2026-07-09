@@ -89,7 +89,7 @@ function Landing() {
           </div>
           <Link to="/auth"><Button size="lg">Create free account</Button></Link>
         </div>
-      </section>
+      </main>
 
       <footer className="border-t border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted-foreground flex items-center justify-between">
