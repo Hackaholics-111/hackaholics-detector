@@ -177,22 +177,40 @@ export const transcribeAndClassify = createServerFn({ method: "POST" })
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
 
+    // Decode base64 → Uint8Array for the multipart file part
+    const bin = atob(data.audioBase64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+    // Pick an extension matching the real container so the model can decode it
+    const mimeMain = data.mimeType.split(";")[0].trim().toLowerCase();
+    const extMap: Record<string, string> = {
+      "audio/webm": "webm",
+      "audio/mp4": "mp4",
+      "audio/mpeg": "mp3",
+      "audio/mp3": "mp3",
+      "audio/wav": "wav",
+      "audio/wave": "wav",
+      "audio/x-wav": "wav",
+      "audio/ogg": "ogg",
+      "audio/m4a": "m4a",
+      "audio/x-m4a": "m4a",
+    };
+    const ext = extMap[mimeMain] ?? "webm";
+
+    const form = new FormData();
+    form.append("model", "openai/gpt-4o-transcribe");
+    form.append("file", new Blob([bytes], { type: mimeMain }), `recording.${ext}`);
+
     const res = await fetch("https://ai.gateway.lovable.dev/v1/audio/transcriptions", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "openai/gpt-4o-mini-transcribe",
-        audio: data.audioBase64,
-        mime_type: data.mimeType,
-      }),
+      headers: { Authorization: `Bearer ${apiKey}` }, // let fetch set multipart boundary
+      body: form,
     });
     if (!res.ok) {
-      const errText = await res.text();
+      const errText = await res.text().catch(() => "");
       console.error("Transcription error:", res.status, errText);
-      throw new Error(`Transcription failed: ${res.status}`);
+      throw new Error(`Transcription failed: ${res.status} ${errText}`);
     }
     const j = (await res.json()) as { text?: string };
     const transcript = (j.text ?? "").trim();
