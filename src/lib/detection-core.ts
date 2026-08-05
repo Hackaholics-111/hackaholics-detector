@@ -2,10 +2,10 @@
 
 export type Verdict = "safe" | "suspicious" | "phishing";
 
-export interface TokenWeight {
+export type TokenWeight = {
   token: string;
   weight: number;
-}
+};
 
 export interface DetectionResult {
   verdict: Verdict;
