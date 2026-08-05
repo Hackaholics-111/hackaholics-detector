@@ -7,6 +7,7 @@ Hackaholics Detection scans SMS and voice notes for phishing and vishing attempt
 ## Pages
 - [Home](/): Product overview, how it works, privacy model.
 - [Guide](/guide): How to spot SMS and voice phishing scams in Hinglish and English.
+- [Real vs. fake bank SMS](/guide/bank-phishing-examples): Side-by-side comparison of genuine SBI/HDFC/ICICI alerts and smishing templates, with red flags.
 
 ## Optional
 - [Sitemap](/sitemap.xml): Machine-readable list of public routes.
