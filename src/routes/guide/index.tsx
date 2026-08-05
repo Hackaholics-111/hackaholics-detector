@@ -7,7 +7,7 @@ const DESCRIPTION =
   "Recognize phishing SMS and vishing calls in Hinglish, Hindi and English: red-flag phrases, social engineering tactics, and what to do next.";
 const URL = "https://hackaholics-detector.lovable.app/guide";
 
-export const Route = createFileRoute("/guide")({
+export const Route = createFileRoute("/guide/")({
   component: GuidePage,
   head: () => ({
     meta: [
