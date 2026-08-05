@@ -7,6 +7,17 @@ import { History as HistoryIcon, MessageSquare, Mic } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/history")({
   component: HistoryPage,
+  head: () => ({
+    meta: [
+      { title: "Scan History — Hackaholics" },
+      { name: "description", content: "Review every phishing and vishing scan you've run, newest first." },
+      { property: "og:title", content: "Scan History — Hackaholics" },
+      { property: "og:description", content: "Review every phishing and vishing scan you've run, newest first." },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/history" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/history" }],
+  }),
 });
 
 function HistoryPage() {

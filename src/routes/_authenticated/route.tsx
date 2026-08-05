@@ -84,7 +84,7 @@ function AuthenticatedLayout() {
           <Link to="/" className="flex items-center gap-2 font-semibold">
             <Shield className="h-5 w-5 text-primary" /> Hackaholics Detection
           </Link>
-          <Button variant="ghost" size="sm" onClick={signOut}><LogOut className="h-4 w-4" /></Button>
+          <Button variant="ghost" size="sm" aria-label="Sign out" onClick={signOut}><LogOut className="h-4 w-4" /></Button>
         </header>
         <div className="p-6 md:p-10 max-w-6xl mx-auto">
           <Outlet />

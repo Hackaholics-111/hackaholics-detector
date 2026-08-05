@@ -148,7 +148,7 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: "sa
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`card-surface p-5 ${className}`}>
-      <div className="text-sm font-semibold mb-3">{title}</div>
+      <h2 className="text-sm font-semibold mb-3">{title}</h2>
       {children}
     </div>
   );

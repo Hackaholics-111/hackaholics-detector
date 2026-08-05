@@ -7,6 +7,17 @@ import { ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
+  head: () => ({
+    meta: [
+      { title: "Admin Console — Hackaholics" },
+      { name: "description", content: "Admin view of recent phishing and vishing scans across all users." },
+      { property: "og:title", content: "Admin Console — Hackaholics" },
+      { property: "og:description", content: "Admin view of recent scans across all users." },
+      { property: "og:url", content: "https://hackaholics-detector.lovable.app/admin" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "https://hackaholics-detector.lovable.app/admin" }],
+  }),
 });
 
 function AdminPage() {
