@@ -7,7 +7,7 @@ const DESCRIPTION =
   "Recognize phishing SMS and vishing calls in Hinglish, Hindi and English: red-flag phrases, social engineering tactics, and what to do next.";
 const URL = "https://hackaholics-detector.lovable.app/guide";
 
-export const Route = createFileRoute("/guide")({
+export const Route = createFileRoute("/guide/")({
   component: GuidePage,
   head: () => ({
     meta: [
@@ -150,6 +150,18 @@ function GuidePage() {
             ))}
           </ul>
         </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Go deeper</h2>
+          <Link to="/guide/bank-phishing-examples" className="mt-4 block card-surface p-5 hover:border-primary/50 transition">
+            <h3 className="font-semibold text-primary">Real vs. fake bank SMS in India: side-by-side examples</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Genuine SBI, HDFC and ICICI alerts compared with the smishing templates that imitate them.
+            </p>
+          </Link>
+        </section>
+
+
 
         <div className="mt-12 card-surface p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
