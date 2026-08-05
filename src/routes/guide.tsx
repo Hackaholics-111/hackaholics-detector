@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const TITLE = "How to spot SMS and voice phishing scams in Hinglish & English";
 const DESCRIPTION =
-  "A practical guide to recognizing phishing SMS and vishing calls in Hinglish, Hindi and English. Red-flag phrases, social engineering tactics, and what to do next.";
+  "Recognize phishing SMS and vishing calls in Hinglish, Hindi and English: red-flag phrases, social engineering tactics, and what to do next.";
 const URL = "https://hackaholics-detector.lovable.app/guide";
 
 export const Route = createFileRoute("/guide")({
