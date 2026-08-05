@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GuideIndexRouteImport } from './routes/guide/index'
+import { Route as GuideBankPhishingExamplesRouteImport } from './routes/guide/bank-phishing-examples'
 import { Route as AuthenticatedScanRouteImport } from './routes/_authenticated/scan'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -43,6 +44,12 @@ const GuideIndexRoute = GuideIndexRouteImport.update({
   path: '/guide/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideBankPhishingExamplesRoute =
+  GuideBankPhishingExamplesRouteImport.update({
+    id: '/guide/bank-phishing-examples',
+    path: '/guide/bank-phishing-examples',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedScanRoute = AuthenticatedScanRouteImport.update({
   id: '/scan',
   path: '/scan',
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/scan': typeof AuthenticatedScanRoute
+  '/guide/bank-phishing-examples': typeof GuideBankPhishingExamplesRoute
   '/guide/': typeof GuideIndexRoute
 }
 export interface FileRoutesByTo {
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/scan': typeof AuthenticatedScanRoute
+  '/guide/bank-phishing-examples': typeof GuideBankPhishingExamplesRoute
   '/guide': typeof GuideIndexRoute
 }
 export interface FileRoutesById {
@@ -94,6 +103,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/scan': typeof AuthenticatedScanRoute
+  '/guide/bank-phishing-examples': typeof GuideBankPhishingExamplesRoute
   '/guide/': typeof GuideIndexRoute
 }
 export interface FileRouteTypes {
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/history'
     | '/scan'
+    | '/guide/bank-phishing-examples'
     | '/guide/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/history'
     | '/scan'
+    | '/guide/bank-phishing-examples'
     | '/guide'
   id:
     | '__root__'
@@ -127,6 +139,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
     | '/_authenticated/scan'
+    | '/guide/bank-phishing-examples'
     | '/guide/'
   fileRoutesById: FileRoutesById
 }
@@ -135,6 +148,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  GuideBankPhishingExamplesRoute: typeof GuideBankPhishingExamplesRoute
   GuideIndexRoute: typeof GuideIndexRoute
 }
 
@@ -173,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/guide'
       fullPath: '/guide/'
       preLoaderRoute: typeof GuideIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide/bank-phishing-examples': {
+      id: '/guide/bank-phishing-examples'
+      path: '/guide/bank-phishing-examples'
+      fullPath: '/guide/bank-phishing-examples'
+      preLoaderRoute: typeof GuideBankPhishingExamplesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/scan': {
@@ -228,6 +249,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  GuideBankPhishingExamplesRoute: GuideBankPhishingExamplesRoute,
   GuideIndexRoute: GuideIndexRoute,
 }
 export const routeTree = rootRouteImport
