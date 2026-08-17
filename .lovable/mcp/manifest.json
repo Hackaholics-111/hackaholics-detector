@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://ecysecstwmcbphxcmhlw.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "hackaholic-s-detector",
+      "version": "0.1.0",
+      "title": "Hackaholic's Detector"
+    },
+    "tools": [
+      {
+        "name": "scan_message",
+        "title": "Scan message for phishing",
+        "description": "Classify an SMS/chat message (Hinglish, Hindi or English) as phishing, suspicious or safe, and save the result to the signed-in user's scan history.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "description": "The message text to analyse."
+            }
+          },
+          "required": [
+            "text"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_scans",
+        "title": "List my scans",
+        "description": "List the signed-in user's most recent phishing/vishing scans, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "limit": {
+              "default": 20,
+              "description": "How many scans to return.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "verdict": {
+              "description": "Optional verdict filter.",
+              "type": "string",
+              "enum": [
+                "phishing",
+                "suspicious",
+                "safe"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "scan_stats",
+        "title": "Scan statistics",
+        "description": "Summarise the signed-in user's scan history: totals, verdict breakdown and SMS vs voice channel split.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
