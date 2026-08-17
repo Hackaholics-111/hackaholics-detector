@@ -10,7 +10,13 @@ import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } => {
+    const next = typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//") ? s.next : undefined;
+    return next ? { next } : {};
+  },
+
   component: AuthPage,
+
   head: () => ({
     meta: [
       { title: "Sign in — Hackaholics Detection" },
@@ -32,16 +38,24 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const goNext = () => {
+    if (next) window.location.href = next;
+    else navigate({ to: "/scan" });
+  };
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/scan" });
+      if (!data.session) return;
+      if (next) window.location.href = next;
+      else navigate({ to: "/scan" });
     });
-  }, [navigate]);
+  }, [navigate, next]);
 
   const signIn = async () => {
     setLoading(true);
@@ -49,7 +63,7 @@ function AuthPage() {
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Welcome back");
-    navigate({ to: "/scan" });
+    goNext();
   };
 
   const signUp = async () => {
@@ -58,21 +72,24 @@ function AuthPage() {
       email,
       password,
       options: {
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: next ? `${window.location.origin}${next}` : window.location.origin,
         data: { display_name: name || email.split("@")[0] },
       },
     });
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Account created — you're signed in");
-    navigate({ to: "/scan" });
+    goNext();
   };
 
   const google = async () => {
-    const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const res = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: next ? `${window.location.origin}${next}` : window.location.origin,
+    });
     if (res.error) toast.error(res.error.message ?? "Google sign-in failed");
-    if (!res.redirected && !res.error) navigate({ to: "/scan" });
+    if (!res.redirected && !res.error) goNext();
   };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
